@@ -17,15 +17,18 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 #773f2e66}
 .left{left:1.2%}.right{right:1.2%}
 .counter{height:clamp(25px,4.2vw,43px);min-width:clamp(47px,7vw,72px);border-radius:22px;background:#fff2cf;color:#4a3429;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:clamp(10px,1.7vw,17px);font-weight:1000;box-shadow:0 2px 5px #0004}
 .right .counter{align-self:flex-end}
+
 .arrow{position:absolute;bottom:2.5%;width:clamp(32px,5.5vw,58px);height:clamp(32px,5.5vw,58px);border-radius:50%;font-size:clamp(22px,4vw,38px);line-height:1;background:linear-gradient(#fff,#bdf4ee);border:3px solid #fff}
 #prev{left:1.2%}#next{right:1.2%}
-.actionbar{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);display:flex;gap:clamp(4px,1vw,10px);pointer-events:auto}
+.actionbar{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);display:none;gap:clamp(4px,1vw,10px);pointer-events:auto}
 .action{min-width:clamp(49px,8vw,82px);height:clamp(38px,6.8vw,68px);border-radius:13px;background:linear-gradient(#fff8dc,#ffc86b);border:2px solid #fff;font-size:clamp(9px,1.45vw,15px);padding:3px}
 .action b{display:block;font-size:clamp(16px,2.8vw,28px)}
 #toast{position:absolute;left:50%;top:4%;transform:translateX(-50%);background:#fff8e9;color:#54362a;border:2px solid #fff;border-radius:20px;padding:7px 14px;font-weight:900;font-size:clamp(10px,1.7vw,17px);max-width:75%;text-align:center;box-shadow:0 3px 8px #0003;pointer-events:none}
 #task{position:absolute;left:50%;top:14%;transform:translateX(-50%);background:#fff9e8dd;color:#54362a;border-radius:14px;padding:5px 10px;font-size:clamp(9px,1.5vw,15px);font-weight:900;max-width:70%;text-align:center;pointer-events:none}
 #menu,#popup{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 18% 18%,#fff7c9 0 7%,transparent 8%),radial-gradient(ellipse at 84% 78%,#ffc6d4 0 11%,transparent 12%),radial-gradient(circle at 78% 18%,#fff 0 3%,transparent 3.5%),linear-gradient(145deg,#f6a8c0 0%,#f9d4b8 48%,#bde9e5 100%);background-size:auto,auto,auto,cover;pointer-events:auto;overflow:auto}
-#menu:before{content:"🐾   ✦   🦴   ✦   🐾";position:absolute;inset:7% 3% auto;text-align:center;font-size:clamp(18px,4vw,36px);letter-spacing:clamp(8px,3vw,30px);opacity:.55;color:#8f5d68;pointer-events:none}
+#menu:before{content:"❄️   ✦   🎄   ✦   ❄️";position:absolute;inset:7% 3% auto;text-align:center;font-size:clamp(18px,4vw,36px);letter-spacing:clamp(8px,3vw,30px);opacity:.75;color:#8f5d68;pointer-events:none}
+.loadTrack{height:18px;border:3px solid white;border-radius:20px;background:#d9e8ef;overflow:hidden;margin:16px 5px 8px}.loadTrack div{height:100%;width:0;background:linear-gradient(90deg,#49c7a2,#ffe16a);border-radius:20px;transition:width .15s}
+#enableMusic{background:linear-gradient(#fff8dc,#9de6d8)}
 #popup{background:#46323b88}
 .card{background:linear-gradient(145deg,#fffdf0,#ffe0e4 55%,#e0f7ef);color:#583b30;border:4px solid #fff;border-radius:24px;padding:clamp(13px,3vw,30px);width:min(82%,430px);text-align:center;box-shadow:0 10px 0 #7a473e55,0 15px 40px #0005}
 .card h1{font-size:clamp(19px,4vw,36px);margin:4px 0 8px}.card p{font-size:clamp(10px,1.8vw,16px);line-height:1.4;margin:8px}
@@ -97,16 +100,21 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 #773f2e66}
   }
 }
 
-#feedingStation{display:none!important;position:absolute;left:50%;bottom:13%;transform:translateX(-50%);z-index:5;width:min(92%,520px);padding:10px 12px;border:3px solid #fff;border-radius:18px;background:linear-gradient(135deg,#fff8df,#ffd77b);box-shadow:0 5px 15px #52351c66;pointer-events:auto;text-align:center}
-#feedingStation.show{display:block!important;animation:shopIn .22s ease-out}
+#feedingStation{display:none;position:absolute;left:50%;bottom:3%;transform:translateX(-50%);z-index:8;width:min(88%,620px);padding:12px 14px 14px;border:4px solid #fff;border-radius:12px 12px 0 0;background:repeating-linear-gradient(90deg,#238b4b 0,#238b4b 28px,#2ca45b 28px,#2ca45b 56px);box-shadow:0 -5px 18px #3a251b55;color:#fff;text-align:center;pointer-events:auto}
+#feedingStation.show{display:block;animation:shopIn .22s ease-out}
 #feedingStation[hidden],#fridgePanel[hidden]{display:none!important;visibility:hidden!important;pointer-events:none!important}
+.feedingLabel{font-weight:1000;color:#fff;font-size:clamp(14px,2.4vw,20px);margin-bottom:8px;text-shadow:0 2px 3px #245a36}
+.feedingStock{font-size:.8em;margin-left:8px;color:#fff5c8}
+.feedingFoodRow{display:flex;justify-content:center;gap:clamp(6px,2vw,14px)}
+.feedingFood{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;width:22%;min-height:84px;padding:5px 3px;border:3px solid #fff;border-radius:12px;background:linear-gradient(#fffdf1,#ffe2a0);color:#583b2b;box-shadow:0 3px 6px #39251955}
+.feedingFood span{font-size:clamp(25px,5vw,42px);line-height:1.1}.feedingFood b{font-size:clamp(11px,1.8vw,15px)}.feedingFood small{font-size:10px;color:#765d4c}
+.feedingFood:active{transform:translateY(2px) scale(.97)}
+.feedingHint{font-size:clamp(10px,1.6vw,13px);margin-top:7px;color:#f8ffe9;font-weight:bold}
+@media(max-width:520px){#feedingStation{bottom:2%;width:94%;padding:8px 7px 10px}.feedingFood{min-height:70px}}
+[hidden]{display:none!important;visibility:hidden!important;pointer-events:none!important}
 .feedingLabel{font-weight:1000;color:#563526;font-size:clamp(12px,2.1vw,18px);margin-bottom:7px}
 .feedingButtons{display:flex;gap:8px;justify-content:center}
 .feedingButtons button{min-height:clamp(34px,6vh,48px);padding:5px 12px;border-radius:13px;background:linear-gradient(#fff,#e8f7ff);font-size:clamp(11px,1.8vw,16px)}
-#feedingBuy{background:linear-gradient(#fff0a5,#ffc34c)}
-#feedingGive{background:linear-gradient(#e1ffe0,#8fe0a0)}
-#feedingClose{padding:5px 12px}
-@media(max-width:520px){#feedingStation{bottom:15%;width:94%;padding:8px}.feedingButtons{gap:5px}.feedingButtons button{padding:5px 8px}}
 [hidden]{display:none!important;visibility:hidden!important;pointer-events:none!important}
 </style></head>
 <body><div id="wrap"><div id="game">
@@ -125,24 +133,23 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 #773f2e66}
   <button class="round" data-open="shop" aria-label="Магазин">🛒</button>
   <button class="round" data-open="settings" aria-label="Настройки">⚙️</button>
   <button class="round" data-open="help" aria-label="Помощь">❔</button>
+  <button class="round" id="musicToggle" aria-label="Новогодняя музыка">🎵</button>
  </div>
  <div id="task">Задание: накорми щенка</div><div id="toast">Привет! Я жду заботы 🐶</div>
  <button class="arrow" id="prev">❮</button><button class="arrow" id="next">❯</button>
- <div class="actionbar" id="actions">
-  <button class="action" data-action="feed"><b>🥣</b>Кормить</button>
-  <button class="action" data-action="water"><b>💧</b>Вода</button>
-  <button class="action" data-action="wash"><b>🫧</b>Мыть</button>
- </div>
+ <div class="actionbar" id="actions" style="display:none!important"></div>
  <div id="feedingStation" hidden>
-  <div class="feedingLabel">🍽️ Столик Бони · <span id="feedingStock">Еды: 0</span></div>
-  <div class="feedingButtons">
-   <button id="feedingBuy">🪙 Купить еду · 10</button>
-   <button id="feedingGive">🥣 Дать Боне</button>
-   <button id="feedingClose">✖</button>
+  <div class="feedingLabel">🍽️ Столик Бони <span class="feedingStock" id="feedingStock">Еды: 0</span></div>
+  <div class="feedingFoodRow">
+   <button class="feedingFood" data-table-food="🍖"><span>🍖</span><b>Корм</b><small>1 порция</small></button>
+   <button class="feedingFood" data-table-food="🍗"><span>🍗</span><b>Мясо</b><small>1 порция</small></button>
+   <button class="feedingFood" data-table-food="🥕"><span>🥕</span><b>Овощи</b><small>1 порция</small></button>
+   <button class="feedingFood" data-table-food="🧀"><span>🧀</span><b>Сыр</b><small>1 порция</small></button>
   </div>
+  <div class="feedingHint">Нажми на еду, чтобы угостить Боню 🐶</div>
  </div>
  <div id="roomname">🍓 Кухня</div>
- <div id="menu"><div class="card"><div class="bigdog">🐶</div><h1>Уход за собакой</h1><p>7 дней заботы • 100 уровней<br>Помоги щенку быть сытым, чистым и счастливым!</p><button class="menuBtn" id="start">▶ Начать игру</button><button class="menuBtn" id="resume">↗ Продолжить</button><p>Управление простое — нажимай большие кнопки.</p></div></div>
+ <div id="menu" class="loadingScreen"><div class="card"><div class="bigdog">🐶🎄</div><h1>Уход за собакой</h1><p>Готовим зимнее приключение для Бони…</p><div class="loadTrack"><div id="loadFill"></div></div><p id="loadPercent">Загрузка… 0%</p><button class="menuBtn" id="enableMusic">🎵 Включить новогоднюю музыку</button></div></div>
  <div id="petSetup"><div class="setupCard"><div class="bigdog">🐾</div><h2>Давай знакомиться!</h2><p>Как назовём собачку?</p><input id="dogName" maxlength="16" placeholder="Например, Боня"><h2>Выбери собаку</h2><div class="breedGrid">
  <button class="breed selected" data-breed="puppy"><strong>🐶</strong>Щенок</button>
  <button class="breed" data-breed="husky"><strong>🐺</strong>Хаски</button>
@@ -162,7 +169,7 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 #773f2e66}
   <button class="menuBtn" id="arcadeClose">Закрыть</button>
  </div></div>
  <div id="popup"><div class="card"><div class="bigdog" id="popemoji">🐾</div><h1 id="poptitle">Задания</h1><p id="poptext">Позаботься о щенке!</p><div id="popbuttons"></div><button class="menuBtn" id="closepop">Закрыть</button></div></div>
- <div id="fridgePanel" hidden>
+ <div id="fridgePanel" hidden style="display:none;visibility:hidden;pointer-events:none">
   <div class="fridgeDoorIntro" id="fridgeDoorIntro"><div class="fridgeCabinet"><div class="fridgeInside"><div class="fridgeInsideFood">🥛 🥕 🍎</div><div class="fridgeInsideShelf"></div><div class="fridgeInsideFood">🍖 🧀 🥣</div><div class="fridgeInsideShelf"></div><div class="fridgeInsideFood">🍗 🥚 🥦</div></div><div class="fridgeDoorLeaf"></div></div></div>
   <div class="fridgeShop" id="fridgeShop">
    <div class="fridgeTop"><button title="Домой" id="fridgeHome">🏠</button><button title="Напитки">🥤</button><button title="Еда">🍰</button><button title="Корм">🦴</button><button title="Фрукты">🍎</button><span class="fridgeBalance">🪙 <b id="fridgeCoins">120</b></span></div>
@@ -183,10 +190,18 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 #773f2e66}
 <script>
 (()=>{
 const $=id=>document.getElementById(id),c=$('scene'),x=c.getContext('2d');
-let level=1,day=1,coins=120,gems=12,room=0,food=40,foodStock=10,water=40,happy=65,clean=70,done={},stars=0,anim=0,dogAction='idle',msgTimer=0,dogName='Боня',dogBreed='puppy',dogX=485,draggingDog=false;
+let level=1,day=1,coins=120,gems=12,room=0,food=40,foodStock=10,water=40,happy=65,clean=70,done={},stars=0,anim=0,dogAction='idle',msgTimer=0,dogName='Боня',dogBreed='puppy',dogX=485,draggingDog=false,sleeping=0,selectedOutfit='none',ownedOutfits=['none'],fireWarm=0;
 let feedingMode=false;
 let fridgeOpen=false; // false при запуске; true только после нажатия на холодильник на кухне
-const rooms=['🍓 Кухня','🛁 Ванная','🌳 Сад','🛏️ Спальня'];
+const rooms=['🍓 Кухня','🛁 Ванная','❄️ Улица','🎄 ТВ-комната','🛏️ Спальня','🔥 Камин','🎩 Магазин одежды'];
+let audioCtx=null,musicOn=false,musicTimer=null,musicStep=0;
+const winterNotes=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,523.25,587.33,659.25,523.25,440,523.25,659.25,587.33];
+const snowflakes=Array.from({length:75},(_,i)=>({x:(i*137)%960,y:(i*83)%540,r:1.5+(i%4)*.7,v:0.8+(i%5)*.45,dr:(i%3-1)*.25}));
+function tone(freq=660,duration=.12,volume=.035){if(!audioCtx)return;const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(volume,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration)}
+function startMusic(){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume();if(musicOn)return;musicOn=true;$('enableMusic').textContent='🔇 Выключить музыку';musicTimer=setInterval(()=>{tone(winterNotes[musicStep%winterNotes.length],.24,.018);if(musicStep%4===0)tone(winterNotes[musicStep%winterNotes.length]/2,.32,.012);musicStep++},330)}catch(e){say('Звук недоступен в этом браузере.')}}
+function stopMusic(){musicOn=false;if(musicTimer)clearInterval(musicTimer);musicTimer=null;const b=$('enableMusic');if(b)b.textContent='🎵 Включить новогоднюю музыку'}
+function toggleMusic(){if(musicOn)stopMusic();else startMusic()}
+function drawSnow(){x.save();x.fillStyle='rgba(255,255,255,.9)';for(const f of snowflakes){x.beginPath();x.arc(f.x,f.y,f.r,0,Math.PI*2);x.fill();f.y+=f.v;f.x+=f.dr;if(f.y>545){f.y=-5;f.x=(f.x+173)%960}if(f.x<0)f.x=960;if(f.x>960)f.x=0}x.restore()}
 const tasks=[
  {text:'Покорми щенка и дай ему воды.',need:['feed','water']},
  {text:'Поиграй с щенком и сходи на прогулку.',need:['play','walk']},
@@ -196,14 +211,14 @@ const tasks=[
  {text:'Наведи чистоту: купание и расчёсывание.',need:['wash','brush']},
  {text:'Сделай щенка счастливым: покорми, напои и поиграй.',need:['feed','water','play']}
 ];
-function save(){try{localStorage.setItem('puppyLifeSave',JSON.stringify({level,coins,gems,food,foodStock,water,happy,clean,stars,dogName,dogBreed}));}catch(e){}}
-function load(){try{let a=JSON.parse(localStorage.getItem('puppyLifeSave'));if(a){({level=1,coins=120,gems=12,food=40,foodStock=10,water=40,happy=65,clean=70,stars=0,dogName='Боня',dogBreed='puppy'}=a);day=(level-1)%7+1;}}catch(e){}}
-function say(t){$('toast').textContent=t;msgTimer=150;}
+function save(){try{localStorage.setItem('puppyLifeSave',JSON.stringify({level,coins,gems,food,foodStock,water,happy,clean,stars,dogName,dogBreed,selectedOutfit,ownedOutfits}));}catch(e){}}
+function load(){try{let a=JSON.parse(localStorage.getItem('puppyLifeSave'));if(a){({level=1,coins=120,gems=12,food=40,foodStock=10,water=40,happy=65,clean=70,stars=0,dogName='Боня',dogBreed='puppy',selectedOutfit='none',ownedOutfits=['none']}=a);day=(level-1)%7+1;}}catch(e){}}
+function say(t){$('toast').textContent=t;msgTimer=150;if(audioCtx)tone(880,.07,.012);}
 function task(){return tasks[(level-1)%7]}
 function taskDone(){return task().need.every(k=>done[k])}
 function complete(k){if(done[k])return;$('popup').style.display='none';done[k]=true;let gains={feed:18,water:24,play:17,wash:15,walk:16,brush:13};if(k==='water')water=Math.min(100,water+gains[k]);if(['play','walk'].includes(k))happy=Math.min(100,happy+gains[k]);if(['wash','brush'].includes(k))clean=Math.min(100,clean+gains[k]);coins+=5;say(({feed:'Ням-ням! Вкусно! 🥣',water:'Свежая водичка! 💧',play:'Ура! Весёлая игра! 🎾',wash:'Щенок чистый и пушистый! 🫧',walk:'Прогулка удалась! 🌳',brush:'Шёрстка блестит! ✨'})[k]);dogAction=k;if(taskDone()){stars++;say('🎉 День выполнен! Нажми на звёздочку для следующего уровня.');$('task').textContent='🎉 Задание выполнено! Нажми ⭐';}else updateTask();save();drawUI();}
 function updateTask(){$('task').textContent='Задание: '+task().text}
-function drawUI(){$('levelcount').textContent='⭐ '+level;$('coins').textContent=coins;$('gems').textContent=gems;$('roomname').textContent=rooms[room];}
+function drawUI(){$('levelcount').textContent='⭐ '+level;$('coins').textContent=coins;$('gems').textContent=gems;$('roomname').textContent=rooms[room];const fb=$('fridgeToggle');if(fb){fb.style.display=room===0?'block':'none';fb.textContent=fridgeOpen?'✖ Закрыть':'🧊 Холодильник';}}
 function roundRect(a,b,w,h,r,col){
   x.fillStyle=col;
   x.beginPath();
@@ -226,25 +241,18 @@ function kitchen(){
  roundRect(190,95,250,155,9,'#a9572d');roundRect(198,103,112,137,6,'#c77a46');roundRect(316,103,116,137,6,'#bd7040');
  x.strokeStyle='#e7a25b';x.lineWidth=5;x.strokeRect(205,110,99,120);x.strokeRect(323,110,101,120);
  x.fillStyle='#ffd04d';[290,321].forEach(xx=>{x.beginPath();x.arc(xx,170,7,0,7);x.fill()});
- // Холодильник закрыт по умолчанию. Внутренние полки видны только при fridgeOpen=true.
- x.save();x.shadowColor='#704c3b66';x.shadowBlur=15;x.shadowOffsetY=8;
- roundRect(690,92,205,278,17,'#9b603d');x.restore();
- if(fridgeOpen){
+ // Холодильник всегда виден на кухне; нажатие на него открывает/закрывает GUI столика.
+ {
+   x.save();x.shadowColor='#704c3b66';x.shadowBlur=15;x.shadowOffsetY=8;
+   roundRect(690,92,205,278,17,'#9b603d');x.restore();
    roundRect(698,100,189,264,13,'#d8eef0');
    roundRect(706,108,173,110,9,'#b97542');roundRect(712,114,161,98,6,'#d28a4f');
    roundRect(706,226,173,130,9,'#b97542');roundRect(712,232,161,118,6,'#f4d7a4');
    x.strokeStyle='#f8c987';x.lineWidth=3;x.strokeRect(716,118,153,90);x.strokeRect(716,236,153,106);
    roundRect(852,135,8,58,4,'#ffe5a7');roundRect(852,252,8,76,4,'#ffe5a7');
    text('🥕🍎',744,178,27);text('🍖🥣',744,300,30);
- }else{
-   // Закрытая передняя дверца холодильника
-   roundRect(698,100,189,264,13,'#c77a46');
-   roundRect(706,108,173,248,10,'#d99156');
-   x.strokeStyle='#f8c987';x.lineWidth=5;x.strokeRect(714,116,157,232);
-   roundRect(850,205,10,66,5,'#ffe5a7');
-   text('❄️',782,245,34);
+   if(!fridgeOpen){roundRect(698,100,189,264,13,'#b97542');roundRect(706,108,173,248,10,'#c77a46');x.strokeStyle='#e7a25b';x.lineWidth=5;x.strokeRect(716,118,153,228);roundRect(852,205,9,62,4,'#ffe5a7');text('🧊',760,245,30);}
  }
- roundRect(776,80,32,12,5,'#e5b34d');text('❄️',783,91,14);
  // stove
  roundRect(70,260,350,105,10,'#9b4d2c');roundRect(82,270,330,35,5,'#e0a04e');
  for(let i=0;i<4;i++){x.fillStyle='#544047';x.beginPath();x.arc(112+i*90,285,12,0,7);x.fill()}
@@ -255,20 +263,103 @@ function kitchen(){
  text('🥄',197,245,28);text('🍳',235,242,29);text('🧤',280,245,27);
 }
 function bathroom(){x.fillStyle='#f5b2ca';x.fillRect(0,0,960,540);for(let yy=0;yy<390;yy+=48)for(let xx=0;xx<960;xx+=48){x.fillStyle=(xx/48+yy/48)%2?'#ffe9dc':'#f7d0d5';x.fillRect(xx,yy,48,48)}x.fillStyle='#d9c2a8';x.fillRect(0,390,960,150);roundRect(95,210,770,190,38,'#fff3ec');roundRect(110,225,740,150,30,'#bdeaf0');text('🫧',220,270,40);text('🧴',760,205,40)}
-function garden(){x.fillStyle='#a5dff2';x.fillRect(0,0,960,540);x.fillStyle='#83c96d';x.fillRect(0,280,960,260);x.fillStyle='#ffe79a';x.beginPath();x.arc(790,80,48,0,7);x.fill();for(let i=0;i<8;i++){let xx=i*135+20;x.fillStyle='#579b54';x.beginPath();x.arc(xx+30,260,55,Math.PI,0);x.fill();x.fillRect(xx,260,60,90)}x.fillStyle='#e8d5a9';x.beginPath();x.moveTo(360,540);x.lineTo(430,280);x.lineTo(600,280);x.lineTo(700,540);x.fill();for(let i=0;i<18;i++){let xx=(i*57)%950,yy=330+(i%3)*55;text('🌼',xx,yy,22)}}
-function bedroom(){x.fillStyle='#f2a9c1';x.fillRect(0,0,960,540);roundRect(90,100,780,340,20,'#f9d9bd');roundRect(170,220,620,220,25,'#b9798d');roundRect(190,235,580,180,22,'#fff0dd');roundRect(210,245,180,85,18,'#b7ddeb');roundRect(410,245,180,85,18,'#b7ddeb');roundRect(610,245,140,85,18,'#b7ddeb');text('🌙',770,110,60);
- // Телевизор: нажми на него, чтобы открыть мини-игры
- roundRect(665,135,205,130,15,'#65464a');
- roundRect(676,146,183,108,8,'#8bd7df');
- text('🎮',730,218,38);text('📺',790,218,38);
- roundRect(735,265,65,18,5,'#8a5745');
- roundRect(700,282,135,12,5,'#a86b50');
- text('Нажми на ТВ',700,320,18,'#543528');}
+function garden(){
+ // Зимняя улица: земля полностью покрыта белым снегом, без зелёных участков.
+ x.fillStyle='#b9e8ff';x.fillRect(0,0,960,540);
+ // Небо и дальние снежные холмы
+ x.fillStyle='#dff5ff';x.beginPath();x.moveTo(0,255);x.quadraticCurveTo(180,185,360,255);x.quadraticCurveTo(620,175,960,245);x.lineTo(960,540);x.lineTo(0,540);x.closePath();x.fill();
+ // Сплошной белый снежный покров
+ x.fillStyle='#fff';x.fillRect(0,300,960,240);
+ x.fillStyle='#f0f9ff';for(let i=0;i<10;i++){let xx=i*110-25;x.beginPath();x.ellipse(xx+55,305+(i%2)*18,100,24,0,0,7);x.fill()}
+ // Заснеженные ели
+ for(let i=0;i<6;i++){let xx=55+i*170,base=355+(i%2)*20;x.fillStyle='#76513a';x.fillRect(xx-9,base-8,18,80);for(let j=0;j<4;j++){let yy=base-180+j*48;x.fillStyle='#176c53';x.beginPath();x.moveTo(xx,yy);x.lineTo(xx-58+j*5,yy+82);x.lineTo(xx+58-j*5,yy+82);x.closePath();x.fill();x.fillStyle='#fff';x.beginPath();x.moveTo(xx,yy+12);x.lineTo(xx-48+j*4,yy+68);x.lineTo(xx+48-j*4,yy+68);x.closePath();x.fill()}}
+ // Сугробы и снежная дорожка
+ x.fillStyle='#fff';x.beginPath();x.moveTo(360,540);x.quadraticCurveTo(430,420,505,365);x.quadraticCurveTo(590,425,680,540);x.closePath();x.fill();
+ x.fillStyle='#ffe99a';x.beginPath();x.arc(820,82,42,0,7);x.fill();
+}
+function fireplaceRoom(){
+ // Тёплая гостиная: за окном метёт снег, огонь мягко мерцает.
+ x.fillStyle='#70483d';x.fillRect(0,0,960,540);x.fillStyle='#b9785b';x.fillRect(0,0,960,320);x.fillStyle='#8c5a43';x.fillRect(0,320,960,220);
+ for(let yy=330;yy<540;yy+=42){x.strokeStyle='#6f4437';x.lineWidth=3;x.beginPath();x.moveTo(0,yy);x.lineTo(960,yy);x.stroke()}
+ roundRect(80,48,250,190,20,'#5b372f');roundRect(94,62,222,162,12,'#bdeaff');x.fillStyle='#fff';x.beginPath();x.moveTo(95,180);x.quadraticCurveTo(150,145,205,182);x.quadraticCurveTo(260,145,315,180);x.lineTo(315,223);x.lineTo(95,223);x.fill();
+ text('❄️',135,125,24);text('❄️',245,100,20);text('❄️',285,165,18);
+ // каминная кладка
+ roundRect(480,95,360,330,18,'#9b5744');roundRect(515,130,290,245,12,'#e3b18a');roundRect(545,190,230,165,8,'#382b2b');
+ x.fillStyle='#6a3d2c';x.fillRect(565,335,190,18);
+ let flick=Math.sin(anim/3)*10;
+ x.fillStyle='#ffb12e';x.beginPath();x.moveTo(590,340);x.quadraticCurveTo(565,280,620,230+flick);x.quadraticCurveTo(625,285,660,215-flick);x.quadraticCurveTo(710,285,730,340);x.closePath();x.fill();
+ x.fillStyle='#ffdf68';x.beginPath();x.moveTo(635,340);x.quadraticCurveTo(615,292,660,260-flick/2);x.quadraticCurveTo(690,305,690,340);x.fill();
+ roundRect(465,85,390,24,8,'#6b4034');text('🧦',520,145,32);text('🎄',865,330,70);text('🪵',600,405,30);
+ roundRect(110,355,250,90,25,'#b85c5b');roundRect(130,370,210,58,18,'#e18a7e');text('🧶',205,350,34);
+}
+function clothingShop(){
+ x.fillStyle='#d9b8ee';x.fillRect(0,0,960,540);x.fillStyle='#f8eaff';x.fillRect(0,0,960,300);x.fillStyle='#b68bcb';x.fillRect(0,300,960,240);
+ // витрина и стойки с нарядами
+ roundRect(55,55,850,390,25,'#fff5ff');roundRect(78,78,804,335,18,'#d9c2ed');
+ text('🎩 МАГАЗИН ОДЕЖДЫ',300,120,34,'#69427d');
+ const items=[['🧢','Шапка','hat'],['🧣','Шарфик','scarf'],['🎀','Бантик','bow'],['🧥','Зимняя куртка','coat'],['🎅','Костюм Санты','santa']];
+ items.forEach((it,i)=>{let xx=105+i*158;roundRect(xx,160,130,190,16,'#fff');text(it[0],xx+42,235,48);text(it[1],xx+13,280,15,'#65416f');text('🪙 '+([20,15,12,35,50][i]),xx+22,318,16,'#9b642d');});
+ text('Нажми на наряд, чтобы купить или надеть',230,390,19,'#69427d');text('У тебя: 🪙 '+coins,690,470,20,'#65416f');
+}
+function bedroom(){
+ // Уютная новогодняя ТВ-комната
+ x.fillStyle='#353b9b';x.fillRect(0,0,960,540);
+ // снежные огоньки на стене
+ for(let i=0;i<42;i++){let xx=(i*173+31)%960,yy=(i*67+23)%245;x.fillStyle='#ffffffaa';x.beginPath();x.arc(xx,yy,1.8+(i%3),0,7);x.fill()}
+ x.fillStyle='#f6d5e8';x.fillRect(0,245,960,20);x.fillStyle='#d5e5ff';x.fillRect(0,265,960,275);
+ // голубой пол в клетку
+ for(let yy=265;yy<540;yy+=55)for(let xx=0;xx<960;xx+=80){x.fillStyle=((xx/80+yy/55)%2)?'#7185db':'#9bb6f4';x.fillRect(xx,yy,80,55)}
+ // праздничное окно и диван
+ roundRect(300,45,230,190,100,'#d94b67');roundRect(318,63,194,154,85,'#fff0c8');roundRect(335,82,160,120,70,'#9bdde9');
+ x.fillStyle='#a5d6e8';x.fillRect(335,145,160,57);text('❄️',365,122,22);text('❄️',455,105,19);
+ roundRect(520,275,340,145,40,'#dc6475');roundRect(540,300,300,95,28,'#f28a9b');text('🎁',565,380,35);text('⭐',780,360,25);
+ // новогодняя ёлка слева
+ x.fillStyle='#81502f';x.fillRect(125,360,30,95);x.fillStyle='#16834c';
+ for(let i=0;i<4;i++){x.beginPath();x.moveTo(140,90+i*65);x.lineTo(55-i*4,205+i*65);x.lineTo(225+i*4,205+i*65);x.closePath();x.fill()}
+ text('⭐',140,78,32);text('🔴',100,235,18);text('🟡',175,285,18);text('🔴',125,345,18);text('🎁',75,470,40);text('🎁',190,475,34);
+ // носочки у камина/телевизора
+ roundRect(270,165,175,18,8,'#9a583b');text('🧦',300,210,35);text('🧦',365,210,35);text('🧦',420,210,35);
+ // ТВ и тумба
+ roundRect(660,125,220,150,18,'#65464a');roundRect(674,139,192,122,10,'#78cfe4');
+ text('❄️',720,205,28);text('🎄',790,215,42);
+ roundRect(730,275,80,18,5,'#8a5745');roundRect(690,295,160,22,6,'#a86b50');
+ text('🎮',770,320,26);
+}
+function sleepRoom(){
+ // Домашняя спальня с большой уютной кроватью.
+ x.fillStyle='#f4c6d6';x.fillRect(0,0,960,540);
+ x.fillStyle='#ffe8ef';x.fillRect(0,0,960,300);
+ // обои со снежинками
+ for(let i=0;i<32;i++){let xx=(i*173+25)%960,yy=(i*71+18)%270;text('❄️',xx,yy,15)}
+ x.fillStyle='#b98268';x.fillRect(0,300,960,12);x.fillStyle='#c98f70';x.fillRect(0,312,960,228);
+ for(let xx=0;xx<960;xx+=95){x.strokeStyle='#b8795e';x.lineWidth=2;x.beginPath();x.moveTo(xx,312);x.lineTo(xx,540);x.stroke()}
+ // окно с зимним видом
+ roundRect(95,55,230,190,24,'#8e5945');roundRect(108,68,204,164,18,'#bdeaff');x.fillStyle='#fff';x.beginPath();x.moveTo(108,185);x.quadraticCurveTo(170,145,220,185);x.quadraticCurveTo(270,145,312,185);x.lineTo(312,232);x.lineTo(108,232);x.fill();text('❄️',145,125,24);text('❄️',260,105,20);
+ // кровать и подушки
+ roundRect(285,280,585,190,28,'#865039');roundRect(305,255,545,185,26,'#fff0d9');roundRect(325,292,505,145,22,'#87bfe8');roundRect(340,270,145,70,20,'#fff');roundRect(500,270,145,70,20,'#fff');
+ x.fillStyle='#e65d76';x.fillRect(305,415,545,38);x.fillStyle='#f7c4d2';x.fillRect(305,453,545,18);
+ // тумбочка, лампа и ночник
+ roundRect(75,330,145,125,14,'#9b5b3e');roundRect(88,342,119,42,8,'#c27a4c');text('🧸',150,320,38);text('💡',150,285,38);
+ text('🌙',770,115,42);text('⭐',700,90,25);text('🛏️',590,205,28);
+}
 function dog(){
  let y=315+Math.sin(anim/12)*4,xx=dogX;
  let fur=dogBreed==='husky'?'#d7dce5':dogBreed==='dalmatian'?'#f7f3e9':'#d98a43';
  let dark=dogBreed==='husky'?'#667386':dogBreed==='dalmatian'?'#34343b':dogBreed==='corgi'?'#9d4f2b':'#a95630';
  x.save();x.translate(xx,y);
+ if(sleeping>0){
+   // Анимация сна: щенок ложится, закрывает глаза и появляются Zzz.
+   let pulse=Math.sin(anim/7)*2;
+   x.fillStyle=fur;x.beginPath();x.ellipse(0,-28,88,38+pulse,0,0,7);x.fill();
+   x.fillStyle=dark;x.beginPath();x.arc(-52,-53,43,0,7);x.fill();
+   x.fillStyle=fur;x.beginPath();x.arc(-52,-57,40,0,7);x.fill();
+   x.strokeStyle='#3c2a25';x.lineWidth=4;x.beginPath();x.moveTo(-70,-60);x.quadraticCurveTo(-62,-54,-54,-60);x.moveTo(-42,-60);x.quadraticCurveTo(-34,-54,-26,-60);x.stroke();
+   x.fillStyle='#4b2d26';x.beginPath();x.arc(-51,-43,6,0,7);x.fill();
+   x.fillStyle=dark;x.beginPath();x.ellipse(44,-4,20,10,0,0,7);x.ellipse(10,-1,18,9,0,0,7);x.fill();
+   text('💤',48,-92,30);text('Z',78,-125,22,'#fff');
+   x.font='bold 20px Arial';x.textAlign='center';x.lineWidth=4;x.strokeStyle='#fff';x.strokeText(dogName,0,-118);x.fillStyle='#654438';x.fillText(dogName,0,-118);
+   x.restore();return;
+ }
  // tail wag
  x.strokeStyle=dark;x.lineWidth=19;x.lineCap='round';x.beginPath();x.moveTo(48,-45);x.quadraticCurveTo(95,-80+Math.sin(anim/3)*16,102,-48);x.stroke();
  // legs
@@ -294,21 +385,55 @@ function dog(){
  x.font='bold 20px Arial';x.textAlign='center';x.lineWidth=4;x.strokeStyle='#fff';x.strokeText(dogName,0,-218);x.fillStyle='#654438';x.fillText(dogName,0,-218);
  // collar
  x.strokeStyle='#e95768';x.lineWidth=10;x.beginPath();x.arc(0,-94,46,.2,Math.PI-.2);x.stroke();
+ // Новогодний костюм Деда Мороза в ТВ-комнате
+ if(room===3){
+   x.fillStyle='#c92735';x.beginPath();x.ellipse(0,-44,67,48,0,0,7);x.fill();
+   x.fillStyle='#fff4e8';x.fillRect(-57,-10,114,10);x.fillStyle='#f5c84f';x.fillRect(-7,-80,14,72);
+   x.fillStyle='#f5c84f';x.fillRect(-42,-49,84,8);
+   x.fillStyle='#fff';x.beginPath();x.ellipse(0,-204,43,9,0,0,7);x.fill();
+   x.fillStyle='#c92735';x.beginPath();x.moveTo(-38,-204);x.lineTo(2,-264);x.lineTo(36,-204);x.closePath();x.fill();
+   x.fillStyle='#fff';x.beginPath();x.arc(2,-264,9,0,7);x.fill();
+ }
+ if(selectedOutfit!=='none'){
+   if(selectedOutfit==='hat'){x.fillStyle='#e64e58';x.fillRect(-42,-205,84,13);x.fillStyle='#f4c84e';x.fillRect(-27,-238,54,34);}
+   if(selectedOutfit==='scarf'){x.fillStyle='#4b9ed1';x.fillRect(-48,-98,96,13);x.fillRect(25,-95,15,42);}
+   if(selectedOutfit==='bow'){text('🎀',-2,-199,35);}
+   if(selectedOutfit==='coat'){x.fillStyle='#4d9dce';x.beginPath();x.ellipse(0,-48,68,43,0,0,7);x.fill();x.fillStyle='#fff';x.fillRect(-57,-12,114,9);}
+   if(selectedOutfit==='santa'&&room!==3){x.fillStyle='#c92735';x.beginPath();x.ellipse(0,-48,68,43,0,0,7);x.fill();x.fillStyle='#fff';x.fillRect(-55,-12,110,9);x.fillStyle='#fff';x.beginPath();x.ellipse(0,-205,43,9,0,0,7);x.fill();x.fillStyle='#c92735';x.beginPath();x.moveTo(-38,-204);x.lineTo(2,-257);x.lineTo(36,-204);x.closePath();x.fill();x.fillStyle='#fff';x.beginPath();x.arc(2,-257,8,0,7);x.fill();}
+ }
  x.restore();
 }
-function draw(){
- anim++;if(room!==0&&fridgeOpen)closeFridge();if(room===0)kitchen();else if(room===1)bathroom();else if(room===2)garden();else bedroom();
- // table foreground
- roundRect(170,410,620,22,7,'#a74b37');x.fillStyle='#e85b4e';x.fillRect(170,432,620,108);
- for(let xx=170;xx<790;xx+=45){x.fillStyle='#f58a7b';x.fillRect(xx,432,22,108)}
- for(let yy=432;yy<540;yy+=38){x.fillStyle='#f58a7b';x.fillRect(170,yy,620,18)}
+let drawLoopStarted=false;
+function draw(fromLoop=false){
+ anim++;
+ // GUI столика не должен оставаться открытым вне кухни.
+ if(room!==0){
+   fridgeOpen=false;feedingMode=false;
+   const station=$('feedingStation');
+   station.classList.remove('show');station.hidden=true;
+   station.style.display='none';station.style.visibility='hidden';station.style.pointerEvents='none';
+   const panel=$('fridgePanel');
+   panel.hidden=true;panel.style.display='none';panel.style.visibility='hidden';panel.style.pointerEvents='none';
+   $('fridgeDoorIntro').classList.remove('opening');
+   $('fridgeShop').classList.remove('show');
+ }
+ if(room===0)kitchen();else if(room===1)bathroom();else if(room===2)garden();else if(room===3)bedroom();else if(room===4)sleepRoom();else if(room===5)fireplaceRoom();else clothingShop();
+
+ if(room===2){drawSnow();for(let i=0;i<8;i++){let px=120+i*92,py=470-(i%3)*27;x.fillStyle='rgba(170,190,205,.55)';x.beginPath();x.ellipse(px,py,8,4,0,0,7);x.ellipse(px+12,py+5,7,4,0,0,7);x.fill();}if(anim%90<45){dogX=Math.max(150,Math.min(810,dogX+Math.sin(anim/12)*1.8));}}
+ if(room===5&&fireWarm<100)fireWarm++;
+ if(room===5&&anim%45===0)tone(220,.08,.008);
+ // Столик и его предметы появляются только после открытия холодильника на кухне.
+ if(room===0 && fridgeOpen){
+   roundRect(170,410,620,22,7,'#a74b37');x.fillStyle='#e85b4e';x.fillRect(170,432,620,108);
+   for(let xx=170;xx<790;xx+=45){x.fillStyle='#f58a7b';x.fillRect(xx,432,22,108)}
+   for(let yy=432;yy<540;yy+=38){x.fillStyle='#f58a7b';x.fillRect(170,yy,620,18)}
+ }
  // dog drawn in front of backdrop
  dog();
- // bowl and food on table
- roundRect(425,405,118,68,20,'#f39b31');x.fillStyle='#ffd66d';x.beginPath();x.ellipse(484,408,58,18,0,0,7);x.fill();x.fillStyle='#d85b30';for(let i=0;i<6;i++){x.beginPath();x.arc(455+i*11,405+(i%2)*5,4,0,7);x.fill()}
- text('🥛',310,460,55);text('🦴',725,455,40);
- // На кухне выбранная еда лежит на столе; при кормлении летит к мордочке Бони.
- if(room===0){
+ // Столик, миска и еда скрыты в начале и во всех остальных комнатах.
+ if(room===0 && fridgeOpen){
+   roundRect(425,405,118,68,20,'#f39b31');x.fillStyle='#ffd66d';x.beginPath();x.ellipse(484,408,58,18,0,0,7);x.fill();x.fillStyle='#d85b30';for(let i=0;i<6;i++){x.beginPath();x.arc(455+i*11,405+(i%2)*5,4,0,7);x.fill()}
+   text('🥛',310,460,55);text('🦴',725,455,40);
    roundRect(432,382,104,15,7,'#fff0c8');
    x.fillStyle='#e7b66a';x.beginPath();x.ellipse(484,383,48,9,0,0,7);x.fill();
    if(feedAnim<=0) text(feedingMode?selectedFood:'🥣',484,370,31);
@@ -326,8 +451,14 @@ function draw(){
    }
  }
  if(feedAnim>0)feedAnim--;
+ if(sleeping>0){sleeping--;if(sleeping===0){say(dogName+' проснулась! ☀️');}}
  if(msgTimer>0)msgTimer--;
- requestAnimationFrame(draw);
+ if(fromLoop){
+   requestAnimationFrame(()=>draw(true));
+ }else if(!drawLoopStarted){
+   drawLoopStarted=true;
+   requestAnimationFrame(()=>draw(true));
+ }
 }
 let selectedFood='🍖';
 let feedAnim=0; // анимация подачи еды и жевания
@@ -341,28 +472,23 @@ function updateFridgeUI(){
  $('giveFood').textContent=foodStock<=0?'🥣 Нет еды':'🥣 Покормить Боню';
  $('fridgeSelected').textContent='Выбрано: '+selectedFood+' · +18 сытости';
  if($('feedingStock')) $('feedingStock').textContent='Еды: '+foodStock+' порций';
- if($('feedingBuy')) $('feedingBuy').style.display=foodStock<=0?'inline-block':'none';
- if($('feedingGive')) $('feedingGive').disabled=foodStock<=0||food>=100;
- if($('feedingGive')) $('feedingGive').style.opacity=$('feedingGive').disabled?'.55':'1';
+
 }
 function openFridge(){
- // Холодильник можно открыть только на кухне и только явным нажатием.
- if(room!==0){closeFridge();say('Холодильник находится только на кухне.');return;}
+ // GUI столика открывается только при нажатии на холодильник на кухне.
+ if(room!==0){closeFridge();say('Столик для кормления находится на кухне.');return;}
  fridgeOpen=true;
  feedingMode=true;
- const station=$('feedingStation');
- station.classList.add('show');
- station.hidden=false;
- station.style.display='block';
- station.style.visibility='visible';
- station.style.pointerEvents='auto';
+ $('actions').style.display='none';
+ const station=$('feedingStation');station.hidden=false;station.classList.add('show');station.style.display='block';station.style.visibility='visible';station.style.pointerEvents='auto';
  updateFridgeUI();
- draw();
+ // The permanent animation loop redraws the room; do not start another loop.
 }
 function closeFridge(){
- // Единый сброс состояния и обоих возможных окон холодильника.
+ // Закрыть GUI столика и связанные панели.
  fridgeOpen=false;
  feedingMode=false;
+ $('actions').style.display='none';
  const station=$('feedingStation');
  station.classList.remove('show');
  station.hidden=true;
@@ -376,7 +502,7 @@ function closeFridge(){
  panel.style.pointerEvents='none';
  $('fridgeDoorIntro').classList.remove('opening');
  $('fridgeShop').classList.remove('show');
- if(typeof draw==='function') draw();
+ // The permanent animation loop redraws the closed fridge on its next frame.
 }
 function giveFood(){
  // Feeding is handled here directly so it always works on mouse and touch.
@@ -401,7 +527,7 @@ function buyFood(){
  save();drawUI();updateFridgeUI();
 }
 function action(k){
- if(k==='feed'){openFridge();return;}
+ if(k==='feed'){giveFood();return;}
  if(k==='play'){openArcade();return;}
  if(!task().need.includes(k)){say('Сейчас это действие не нужно. Посмотри задание сверху!');return}
  if(done[k]){say('Это задание уже выполнено!');return}
@@ -470,6 +596,9 @@ function drawMonster(ctx,x,y,t){
  ctx.strokeStyle='#30243c';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,8,8,0,Math.PI);ctx.stroke();ctx.restore();
 }
 function startRunner(){
+ // Stop the previous animation before starting a fresh attempt.
+ // Otherwise multiple RAF loops can update the same run and make monsters faster after each restart.
+ stopMiniLoop();
  makeMiniCanvas();
  runState={dogY:260,vy:0,jumping:false,obstacles:[{x:850}],score:0,speed:5,over:false,last:0};
  controlButton('⬆️ ПРЫЖОК',()=>{if(runState&&!runState.over&&runState.dogY>=259){runState.vy=-15;runState.jumping=true;}});
@@ -492,7 +621,8 @@ function startRunner(){
    st.obstacles=st.obstacles.filter(o=>o.x>-50);
    st.obstacles.forEach(o=>{drawMonster(ctx,o.x,276, time);if(o.x<145&&o.x>75&&st.dogY>225){st.over=true;}});
    st.score+=.035;
-   if(st.score>0&&Math.floor(st.score)%1===0)st.speed=Math.min(8,5+st.score/90);
+   // Gradual difficulty increase during this attempt only; each restart begins at speed 5.
+   st.speed=Math.min(8,5+Math.floor(st.score/3)*0.35);
   }else{
    ctx.fillStyle='#3c2b35';ctx.font='bold 34px Arial';ctx.textAlign='center';ctx.fillText('Ой! Попробуем ещё раз?',400,90);
   }
@@ -554,38 +684,59 @@ $('arcadeBack').onclick=()=>{stopMiniLoop();openArcade();};
 document.querySelectorAll('[data-mini]').forEach(b=>b.onclick=()=>startMini(b.dataset.mini));
 function showPopup(title,desc,buttons){$('popemoji').textContent='🐶';$('poptitle').textContent=title;$('poptext').textContent=desc;let box=$('popbuttons');box.innerHTML='';buttons.forEach(([label,fn])=>{let b=document.createElement('button');b.className='menuBtn';b.textContent=label;b.onclick=()=>{fn();if(done[Object.keys({feed:1,water:1,play:1,wash:1,walk:1,brush:1}).find(k=>title.toLowerCase().includes(k))]){} };box.appendChild(b)});$('popup').style.display='flex'}
 document.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>action(b.dataset.action));
+
 document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{let k=b.dataset.open;let info={tasks:['🎮 Задание',task().text],care:['❤️ Забота',`Сытость ${food}% • Вода ${water}% • Радость ${happy}% • Чистота ${clean}%`],wardrobe:['🎀 Гардероб','Украшения для щенка откроются за игровые монетки.'],album:['📖 Альбом',`Ты прошёл ${stars} игровых дней и собрал ${coins} монет.`],shop:['🛒 Магазин','Скоро здесь появятся вкусняшки, игрушки и украшения!'],settings:['⚙️ Настройки','Музыка выключена. Играть можно в своём темпе.'],help:['❔ Помощь','Выбирай комнаты стрелками и выполняй задания кнопками внизу.']};showPopup(info[k][0],info[k][1],[]);});
 $('closepop').onclick=()=>$('popup').style.display='none';
 $('giveFood').addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation();giveFood();});
 $('buyFood').addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation();buyFood();});
-$('feedingBuy').addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation();buyFood();});
-$('feedingGive').addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation();giveFood();});
-$('feedingClose').addEventListener('pointerdown',ev=>{ev.preventDefault();ev.stopPropagation();closeFridge();});
-$('feedingClose').addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation();closeFridge();});
+document.querySelectorAll('[data-table-food]').forEach(b=>b.addEventListener('click',ev=>{
+ ev.preventDefault();ev.stopPropagation();
+ if(!fridgeOpen||room!==0)return;
+ selectedFood=b.dataset.tableFood;
+ if(foodStock<=0){say('Еда закончилась! Загляни в магазин холодильника 🪙');return;}
+ giveFood();
+}));
 
 $('fridgeHome').addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation();closeFridge();});
+const fridgeToggleButton=$('fridgeToggle');
+if(fridgeToggleButton){fridgeToggleButton.addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation();if(fridgeOpen)closeFridge();else openFridge();});}
 document.querySelectorAll('[data-food]').forEach(b=>b.onclick=()=>{
  if(b.dataset.food==='🥛'||b.dataset.food==='🍰'){say('Этот продукт пока закрыт!');return;}
  selectedFood=b.dataset.food;
  document.querySelectorAll('[data-food]').forEach(q=>q.classList.toggle('selected',q===b));
  updateFridgeUI();
 });
-// Tap the pet to pet it; drag it to move around the current room.
+// Нажатие на холодильник открывает или закрывает GUI столика; питомца можно гладить и перетаскивать.
+function buyOutfit(i){const items=[{id:'hat',name:'Шапка',price:20},{id:'scarf',name:'Шарфик',price:15},{id:'bow',name:'Бантик',price:12},{id:'coat',name:'Зимняя куртка',price:35},{id:'santa',name:'Костюм Санты',price:50}];let it=items[i];if(!it)return;if(ownedOutfits.includes(it.id)){selectedOutfit=it.id;say('Боня надела: '+it.name+'!');}else if(coins>=it.price){coins-=it.price;ownedOutfits.push(it.id);selectedOutfit=it.id;say('Куплено: '+it.name+'!');}else{say('Не хватает монет 🪙');}save();drawUI();draw();}
 function canvasX(ev){let r=c.getBoundingClientRect();return (ev.clientX-r.left)/r.width*960}
 function canvasY(ev){let r=c.getBoundingClientRect();return (ev.clientY-r.top)/r.height*540}
-c.addEventListener('pointerdown',ev=>{if($('menu').style.display!=='none'||$('popup').style.display==='flex'||fridgeOpen)return;let px=canvasX(ev),py=canvasY(ev);if(room===3&&px>=660&&px<=875&&py>=125&&py<=300){openArcade();return;}if(room===0&&px>=690&&px<=895&&py>=95&&py<=365){openFridge();return;}if(Math.abs(px-dogX)<115){draggingDog=true;c.setPointerCapture(ev.pointerId);say(dogName+' рада тебя видеть! ❤️');happy=Math.min(100,happy+2);}else{dogX=Math.max(130,Math.min(830,px));say('Пойдём сюда, '+dogName+'!');}drawUI();});
+c.addEventListener('pointerdown',ev=>{if($('menu').style.display!=='none'||$('popup').style.display==='flex')return;let px=canvasX(ev),py=canvasY(ev);if(room===0&&px>=680&&px<=915&&py>=80&&py<=380){if(fridgeOpen)closeFridge();else openFridge();return;}if(room===6){let idx=Math.floor((px-105)/158);if(py>=155&&py<=355&&idx>=0&&idx<5){buyOutfit(idx);return;}return;}if(room===5&&px>=480&&px<=850&&py>=90&&py<=430){fireWarm=Math.min(100,fireWarm+15);say('Боня греется у камина 🔥');happy=Math.min(100,happy+1);tone(520,.15,.025);return;}if(room===4&&px>=275&&px<=885&&py>=245&&py<=480){if(sleeping>0){sleeping=0;say(dogName+' проснулась! ☀️');tone(740,.16,.025);}else{sleeping=360;dogAction='sleep';say(dogName+' укладывается спать… Спокойной ночи! 🌙');tone(440,.2,.02);}draw();return;}if(fridgeOpen)return;if(room===3&&px>=660&&px<=875&&py>=125&&py<=300){openArcade();return;}if(Math.abs(px-dogX)<115){draggingDog=true;c.setPointerCapture(ev.pointerId);say(dogName+' рада тебя видеть! ❤️');happy=Math.min(100,happy+2);}else{dogX=Math.max(130,Math.min(830,px));say('Пойдём сюда, '+dogName+'!');}drawUI();});
 c.addEventListener('pointermove',ev=>{if(draggingDog){dogX=Math.max(130,Math.min(830,canvasX(ev)));}});
 c.addEventListener('pointerup',()=>{if(draggingDog){draggingDog=false;say(dogName+' здесь! 🐾');save();}});
 c.addEventListener('pointercancel',()=>draggingDog=false);
-$('prev').onclick=()=>{closeFridge();room=(room+3)%4;drawUI();say('Комната: '+rooms[room])};$('next').onclick=()=>{closeFridge();room=(room+1)%4;drawUI();say('Комната: '+rooms[room])};
-$('start').onclick=()=>{$('petSetup').style.display='flex';};
+$('prev').onclick=()=>{closeFridge();if(room!==4&&sleeping>0){sleeping=0;}room=(room+6)%7;drawUI();draw();say('Комната: '+rooms[room])};$('next').onclick=()=>{closeFridge();if(room!==4&&sleeping>0){sleeping=0;}room=(room+1)%7;drawUI();draw();say('Комната: '+rooms[room])};
+$('enableMusic').onclick=()=>toggleMusic();$('musicToggle').onclick=()=>{toggleMusic();$('musicToggle').textContent=musicOn?'🔇':'🎵';};
 let chosenBreed='puppy';
 document.querySelectorAll('[data-breed]').forEach(b=>b.onclick=()=>{chosenBreed=b.dataset.breed;document.querySelectorAll('[data-breed]').forEach(q=>q.classList.toggle('selected',q===b));});
 $('cancelSetup').onclick=()=>{$('petSetup').style.display='none';};
-$('createPet').onclick=()=>{closeFridge();dogName=$('dogName').value.trim().slice(0,16)||'Боня';dogBreed=chosenBreed;level=1;coins=120;food=40;foodStock=10;water=40;happy=65;clean=70;stars=0;day=1;done={};dogX=485;$('petSetup').style.display='none';$('menu').style.display='none';updateTask();drawUI();draw();save()};
-$('resume').onclick=()=>{closeFridge();load();done={};dogX=485;$('menu').style.display='none';updateTask();drawUI();draw()};
+$('createPet').onclick=()=>{closeFridge();dogName=$('dogName').value.trim().slice(0,16)||'Боня';dogBreed=chosenBreed;level=1;coins=120;food=40;foodStock=10;water=40;happy=65;clean=70;stars=0;day=1;done={};dogX=485;selectedOutfit='none';ownedOutfits=['none'];$('petSetup').style.display='none';$('menu').style.display='none';updateTask();drawUI();draw();save()};
+if($('resume'))$('resume').onclick=()=>{closeFridge();load();done={};dogX=485;$('menu').style.display='none';updateTask();drawUI();draw()};
 $('levelcount').onclick=()=>{if(taskDone()){if(level<100){level++;day=(level-1)%7+1;done={};room=0;food=Math.max(15,food-3);water=Math.max(15,water-3);happy=Math.max(20,happy-2);updateTask();drawUI();say('Новый день! Уровень '+level);save();}else showPopup('🏆 Победа!','Ты прошёл все 100 уровней!',[]);}else showPopup('⭐ Уровень '+level,'Сначала выполни задание: '+task().text,[]);};
-fridgeOpen=false;closeFridge();load();fridgeOpen=false;closeFridge();updateTask();drawUI();draw();
+fridgeOpen=false;feedingMode=false;
+$('actions').style.display='none';
+$('feedingStation').hidden=true;
+$('feedingStation').classList.remove('show');
+$('feedingStation').style.display='none';
+$('feedingStation').style.visibility='hidden';
+$('feedingStation').style.pointerEvents='none';
+$('fridgePanel').hidden=true;
+$('fridgePanel').style.display='none';
+$('fridgePanel').style.visibility='hidden';
+$('fridgePanel').style.pointerEvents='none';
+load();fridgeOpen=false;feedingMode=false;$('menu').style.display='flex';$('petSetup').style.display='none';updateTask();drawUI();draw();
+let loadProgress=0;const loadTimer=setInterval(()=>{loadProgress=Math.min(100,loadProgress+10);$('loadFill').style.width=loadProgress+'%';$('loadPercent').textContent='Загрузка… '+loadProgress+'%';if(loadProgress>=100){clearInterval(loadTimer);setTimeout(()=>{$('menu').style.display='none';say('Боня ждёт тебя! 🎄🐾');},180);}},100);
+// Звук включается только после нажатия пользователя — так работают ограничения браузера.
+document.addEventListener('pointerdown',()=>{if(!audioCtx){try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}},{once:true});
 })();
 </script></body>
 </html>
