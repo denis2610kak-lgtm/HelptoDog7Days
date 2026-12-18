@@ -37,7 +37,7 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 #773f2e66}
 .arcadeCard h2{margin:6px 0;font-size:clamp(19px,4vw,30px)}.arcadeCard p{font-size:clamp(12px,2vw,16px);line-height:1.35}
 .arcadeChoices{display:grid;grid-template-columns:1fr 1fr;gap:9px}.arcadeChoice{min-height:74px;border-radius:14px;background:linear-gradient(#fff8dc,#ffc86b);font-size:clamp(12px,2vw,17px);padding:8px}.arcadeChoice b{display:block;font-size:28px}
 #miniArea{align-items:center;justify-content:center;gap:8px}#miniCanvas{width:100%;height:auto;max-height:38vh;border:3px solid #fff;border-radius:12px;background:#bde9e5}#miniControls{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}#miniControls button{padding:10px 14px;border-radius:12px;background:#ffcf62}
-#fridgePanel{display:none;position:absolute;inset:0;z-index:6;background:#17121a99;pointer-events:auto;overflow:hidden}
+#fridgePanel{display:none!important;position:absolute;inset:0;z-index:6;background:#17121a99;pointer-events:auto;overflow:hidden}
 .fridgeDoorIntro{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;perspective:900px;background:radial-gradient(circle at 50% 45%,#fff8df,#5b4b5c 80%)}
 .fridgeCabinet{position:relative;width:min(58vw,310px);height:min(76vh,410px);min-width:210px;min-height:280px;border:9px solid #b5c7c8;border-radius:24px;background:linear-gradient(90deg,#dcebed,#fff 45%,#c9dddf);box-shadow:0 18px 35px #0008;overflow:visible}
 .fridgeInside{position:absolute;inset:10px;border-radius:12px;background:linear-gradient(#d7edf0,#f8ffff);display:flex;flex-direction:column;justify-content:space-evenly;padding:12px}
@@ -97,8 +97,9 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 #773f2e66}
   }
 }
 
-#feedingStation{display:none;position:absolute;left:50%;bottom:13%;transform:translateX(-50%);z-index:5;width:min(92%,520px);padding:10px 12px;border:3px solid #fff;border-radius:18px;background:linear-gradient(135deg,#fff8df,#ffd77b);box-shadow:0 5px 15px #52351c66;pointer-events:auto;text-align:center}
-#feedingStation.show{display:block;animation:shopIn .22s ease-out}
+#feedingStation{display:none!important;position:absolute;left:50%;bottom:13%;transform:translateX(-50%);z-index:5;width:min(92%,520px);padding:10px 12px;border:3px solid #fff;border-radius:18px;background:linear-gradient(135deg,#fff8df,#ffd77b);box-shadow:0 5px 15px #52351c66;pointer-events:auto;text-align:center}
+#feedingStation.show{display:block!important;animation:shopIn .22s ease-out}
+#feedingStation[hidden],#fridgePanel[hidden]{display:none!important;visibility:hidden!important;pointer-events:none!important}
 .feedingLabel{font-weight:1000;color:#563526;font-size:clamp(12px,2.1vw,18px);margin-bottom:7px}
 .feedingButtons{display:flex;gap:8px;justify-content:center}
 .feedingButtons button{min-height:clamp(34px,6vh,48px);padding:5px 12px;border-radius:13px;background:linear-gradient(#fff,#e8f7ff);font-size:clamp(11px,1.8vw,16px)}
@@ -106,6 +107,7 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 #773f2e66}
 #feedingGive{background:linear-gradient(#e1ffe0,#8fe0a0)}
 #feedingClose{padding:5px 12px}
 @media(max-width:520px){#feedingStation{bottom:15%;width:94%;padding:8px}.feedingButtons{gap:5px}.feedingButtons button{padding:5px 8px}}
+[hidden]{display:none!important;visibility:hidden!important;pointer-events:none!important}
 </style></head>
 <body><div id="wrap"><div id="game">
 <canvas id="scene" width="960" height="540"></canvas>
@@ -131,7 +133,7 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 #773f2e66}
   <button class="action" data-action="water"><b>💧</b>Вода</button>
   <button class="action" data-action="wash"><b>🫧</b>Мыть</button>
  </div>
- <div id="feedingStation">
+ <div id="feedingStation" hidden>
   <div class="feedingLabel">🍽️ Столик Бони · <span id="feedingStock">Еды: 0</span></div>
   <div class="feedingButtons">
    <button id="feedingBuy">🪙 Купить еду · 10</button>
@@ -160,7 +162,7 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 #773f2e66}
   <button class="menuBtn" id="arcadeClose">Закрыть</button>
  </div></div>
  <div id="popup"><div class="card"><div class="bigdog" id="popemoji">🐾</div><h1 id="poptitle">Задания</h1><p id="poptext">Позаботься о щенке!</p><div id="popbuttons"></div><button class="menuBtn" id="closepop">Закрыть</button></div></div>
- <div id="fridgePanel">
+ <div id="fridgePanel" hidden>
   <div class="fridgeDoorIntro" id="fridgeDoorIntro"><div class="fridgeCabinet"><div class="fridgeInside"><div class="fridgeInsideFood">🥛 🥕 🍎</div><div class="fridgeInsideShelf"></div><div class="fridgeInsideFood">🍖 🧀 🥣</div><div class="fridgeInsideShelf"></div><div class="fridgeInsideFood">🍗 🥚 🥦</div></div><div class="fridgeDoorLeaf"></div></div></div>
   <div class="fridgeShop" id="fridgeShop">
    <div class="fridgeTop"><button title="Домой" id="fridgeHome">🏠</button><button title="Напитки">🥤</button><button title="Еда">🍰</button><button title="Корм">🦴</button><button title="Фрукты">🍎</button><span class="fridgeBalance">🪙 <b id="fridgeCoins">120</b></span></div>
@@ -183,6 +185,7 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 #773f2e66}
 const $=id=>document.getElementById(id),c=$('scene'),x=c.getContext('2d');
 let level=1,day=1,coins=120,gems=12,room=0,food=40,foodStock=10,water=40,happy=65,clean=70,done={},stars=0,anim=0,dogAction='idle',msgTimer=0,dogName='Боня',dogBreed='puppy',dogX=485,draggingDog=false;
 let feedingMode=false;
+let fridgeOpen=false; // false при запуске; true только после нажатия на холодильник на кухне
 const rooms=['🍓 Кухня','🛁 Ванная','🌳 Сад','🛏️ Спальня'];
 const tasks=[
  {text:'Покорми щенка и дай ему воды.',need:['feed','water']},
@@ -223,15 +226,24 @@ function kitchen(){
  roundRect(190,95,250,155,9,'#a9572d');roundRect(198,103,112,137,6,'#c77a46');roundRect(316,103,116,137,6,'#bd7040');
  x.strokeStyle='#e7a25b';x.lineWidth=5;x.strokeRect(205,110,99,120);x.strokeRect(323,110,101,120);
  x.fillStyle='#ffd04d';[290,321].forEach(xx=>{x.beginPath();x.arc(xx,170,7,0,7);x.fill()});
- // Высокий холодильник с двумя дверцами и ручками
+ // Холодильник закрыт по умолчанию. Внутренние полки видны только при fridgeOpen=true.
  x.save();x.shadowColor='#704c3b66';x.shadowBlur=15;x.shadowOffsetY=8;
  roundRect(690,92,205,278,17,'#9b603d');x.restore();
- roundRect(698,100,189,264,13,'#d8eef0');
- roundRect(706,108,173,110,9,'#b97542');roundRect(712,114,161,98,6,'#d28a4f');
- roundRect(706,226,173,130,9,'#b97542');roundRect(712,232,161,118,6,'#f4d7a4');
- x.strokeStyle='#f8c987';x.lineWidth=3;x.strokeRect(716,118,153,90);x.strokeRect(716,236,153,106);
- roundRect(852,135,8,58,4,'#ffe5a7');roundRect(852,252,8,76,4,'#ffe5a7');
- text('🥕🍎',744,178,27);text('🍖🥣',744,300,30);
+ if(fridgeOpen){
+   roundRect(698,100,189,264,13,'#d8eef0');
+   roundRect(706,108,173,110,9,'#b97542');roundRect(712,114,161,98,6,'#d28a4f');
+   roundRect(706,226,173,130,9,'#b97542');roundRect(712,232,161,118,6,'#f4d7a4');
+   x.strokeStyle='#f8c987';x.lineWidth=3;x.strokeRect(716,118,153,90);x.strokeRect(716,236,153,106);
+   roundRect(852,135,8,58,4,'#ffe5a7');roundRect(852,252,8,76,4,'#ffe5a7');
+   text('🥕🍎',744,178,27);text('🍖🥣',744,300,30);
+ }else{
+   // Закрытая передняя дверца холодильника
+   roundRect(698,100,189,264,13,'#c77a46');
+   roundRect(706,108,173,248,10,'#d99156');
+   x.strokeStyle='#f8c987';x.lineWidth=5;x.strokeRect(714,116,157,232);
+   roundRect(850,205,10,66,5,'#ffe5a7');
+   text('❄️',782,245,34);
+ }
  roundRect(776,80,32,12,5,'#e5b34d');text('❄️',783,91,14);
  // stove
  roundRect(70,260,350,105,10,'#9b4d2c');roundRect(82,270,330,35,5,'#e0a04e');
@@ -285,7 +297,7 @@ function dog(){
  x.restore();
 }
 function draw(){
- anim++;if(room===0)kitchen();else if(room===1)bathroom();else if(room===2)garden();else bedroom();
+ anim++;if(room!==0&&fridgeOpen)closeFridge();if(room===0)kitchen();else if(room===1)bathroom();else if(room===2)garden();else bedroom();
  // table foreground
  roundRect(170,410,620,22,7,'#a74b37');x.fillStyle='#e85b4e';x.fillRect(170,432,620,108);
  for(let xx=170;xx<790;xx+=45){x.fillStyle='#f58a7b';x.fillRect(xx,432,22,108)}
@@ -334,21 +346,41 @@ function updateFridgeUI(){
  if($('feedingGive')) $('feedingGive').style.opacity=$('feedingGive').disabled?'.55':'1';
 }
 function openFridge(){
- // Вместо полноэкранной витрины открываем столик прямо в комнате.
+ // Холодильник можно открыть только на кухне и только явным нажатием.
+ if(room!==0){closeFridge();say('Холодильник находится только на кухне.');return;}
+ fridgeOpen=true;
  feedingMode=true;
- $('feedingStation').classList.add('show');
+ const station=$('feedingStation');
+ station.classList.add('show');
+ station.hidden=false;
+ station.style.display='block';
+ station.style.visibility='visible';
+ station.style.pointerEvents='auto';
  updateFridgeUI();
+ draw();
 }
 function closeFridge(){
+ // Единый сброс состояния и обоих возможных окон холодильника.
+ fridgeOpen=false;
  feedingMode=false;
- $('feedingStation').classList.remove('show');
- $('fridgePanel').style.display='none';
+ const station=$('feedingStation');
+ station.classList.remove('show');
+ station.hidden=true;
+ station.style.display='none';
+ station.style.visibility='hidden';
+ station.style.pointerEvents='none';
+ const panel=$('fridgePanel');
+ panel.hidden=true;
+ panel.style.display='none';
+ panel.style.visibility='hidden';
+ panel.style.pointerEvents='none';
  $('fridgeDoorIntro').classList.remove('opening');
  $('fridgeShop').classList.remove('show');
+ if(typeof draw==='function') draw();
 }
 function giveFood(){
  // Feeding is handled here directly so it always works on mouse and touch.
- if(foodStock<=0){say('Еда закончилась! Нажми «Купить еду» 🪙');feedingMode=true;$('feedingStation').classList.add('show');updateFridgeUI();return;}
+ if(foodStock<=0){say('Еда закончилась! Нажми «Купить еду» 🪙');openFridge();updateFridgeUI();return;}
  if(food>=100){say('Боня уже сыта! Подожди, пока проголодается ❤️');return;}
  foodStock=Math.max(0,foodStock-1);
  food=Math.min(100,food+18);happy=Math.min(100,happy+3);dogAction='feed';
@@ -378,7 +410,7 @@ function action(k){
  water:['💧 Налить воды','Наполни миску свежей водой.',[['🚰 Налить воду',()=>complete(k)]]],
  play:['🎾 Игра с мячом','Нажми на мяч несколько раз — щенок играет!',[['🎾 Бросить мяч',()=>say('Щенок побежал за мячом! Ещё разок!')],['🐶 Поймал! Готово',()=>complete(k)]]],
  wash:['🫧 Купание','Нажимай «Смыть пену», пока щенок не станет чистым.',[['🫧 Смыть пену',()=>say('Пена смыта! Теперь нажми «Готово».')],['✨ Готово',()=>complete(k)]]],
- walk:['🌳 Прогулка','Нажми «Идти гулять» — и вернись довольным!',[['👣 Идти гулять',()=>{room=2;drawUI();say('Как красиво в саду!') }],['🏡 Вернуться',()=>{room=0;complete(k);drawUI()}]]],
+ walk:['🌳 Прогулка','Нажми «Идти гулять» — и вернись довольным!',[['👣 Идти гулять',()=>{closeFridge();room=2;drawUI();say('Как красиво в саду!') }],['🏡 Вернуться',()=>{closeFridge();room=0;complete(k);drawUI()}]]],
  brush:['🪮 Расчёсывание','Нажимай щётку, чтобы шерсть стала мягкой.',[['🪮 Расчесать',()=>say('Шёрстка стала пушистой!')],['✨ Готово',()=>complete(k)]]]
  };
  let a=acts[k];showPopup(a[0],a[1],a[2]);
@@ -528,6 +560,7 @@ $('giveFood').addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagati
 $('buyFood').addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation();buyFood();});
 $('feedingBuy').addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation();buyFood();});
 $('feedingGive').addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation();giveFood();});
+$('feedingClose').addEventListener('pointerdown',ev=>{ev.preventDefault();ev.stopPropagation();closeFridge();});
 $('feedingClose').addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation();closeFridge();});
 
 $('fridgeHome').addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation();closeFridge();});
@@ -540,19 +573,19 @@ document.querySelectorAll('[data-food]').forEach(b=>b.onclick=()=>{
 // Tap the pet to pet it; drag it to move around the current room.
 function canvasX(ev){let r=c.getBoundingClientRect();return (ev.clientX-r.left)/r.width*960}
 function canvasY(ev){let r=c.getBoundingClientRect();return (ev.clientY-r.top)/r.height*540}
-c.addEventListener('pointerdown',ev=>{if($('menu').style.display!=='none'||$('popup').style.display==='flex')return;let px=canvasX(ev),py=canvasY(ev);if(room===3&&px>=660&&px<=875&&py>=125&&py<=300){openArcade();return;}if(room===0&&px>=690&&px<=895&&py>=95&&py<=365){openFridge();return;}if(Math.abs(px-dogX)<115){draggingDog=true;c.setPointerCapture(ev.pointerId);say(dogName+' рада тебя видеть! ❤️');happy=Math.min(100,happy+2);}else{dogX=Math.max(130,Math.min(830,px));say('Пойдём сюда, '+dogName+'!');}drawUI();});
+c.addEventListener('pointerdown',ev=>{if($('menu').style.display!=='none'||$('popup').style.display==='flex'||fridgeOpen)return;let px=canvasX(ev),py=canvasY(ev);if(room===3&&px>=660&&px<=875&&py>=125&&py<=300){openArcade();return;}if(room===0&&px>=690&&px<=895&&py>=95&&py<=365){openFridge();return;}if(Math.abs(px-dogX)<115){draggingDog=true;c.setPointerCapture(ev.pointerId);say(dogName+' рада тебя видеть! ❤️');happy=Math.min(100,happy+2);}else{dogX=Math.max(130,Math.min(830,px));say('Пойдём сюда, '+dogName+'!');}drawUI();});
 c.addEventListener('pointermove',ev=>{if(draggingDog){dogX=Math.max(130,Math.min(830,canvasX(ev)));}});
 c.addEventListener('pointerup',()=>{if(draggingDog){draggingDog=false;say(dogName+' здесь! 🐾');save();}});
 c.addEventListener('pointercancel',()=>draggingDog=false);
-$('prev').onclick=()=>{room=(room+3)%4;drawUI();say('Комната: '+rooms[room])};$('next').onclick=()=>{room=(room+1)%4;drawUI();say('Комната: '+rooms[room])};
+$('prev').onclick=()=>{closeFridge();room=(room+3)%4;drawUI();say('Комната: '+rooms[room])};$('next').onclick=()=>{closeFridge();room=(room+1)%4;drawUI();say('Комната: '+rooms[room])};
 $('start').onclick=()=>{$('petSetup').style.display='flex';};
 let chosenBreed='puppy';
 document.querySelectorAll('[data-breed]').forEach(b=>b.onclick=()=>{chosenBreed=b.dataset.breed;document.querySelectorAll('[data-breed]').forEach(q=>q.classList.toggle('selected',q===b));});
 $('cancelSetup').onclick=()=>{$('petSetup').style.display='none';};
-$('createPet').onclick=()=>{dogName=$('dogName').value.trim().slice(0,16)||'Боня';dogBreed=chosenBreed;level=1;coins=120;food=40;foodStock=10;water=40;happy=65;clean=70;stars=0;day=1;done={};dogX=485;$('petSetup').style.display='none';$('menu').style.display='none';updateTask();drawUI();draw();save()};
-$('resume').onclick=()=>{load();done={};dogX=485;$('menu').style.display='none';updateTask();drawUI();draw()};
+$('createPet').onclick=()=>{closeFridge();dogName=$('dogName').value.trim().slice(0,16)||'Боня';dogBreed=chosenBreed;level=1;coins=120;food=40;foodStock=10;water=40;happy=65;clean=70;stars=0;day=1;done={};dogX=485;$('petSetup').style.display='none';$('menu').style.display='none';updateTask();drawUI();draw();save()};
+$('resume').onclick=()=>{closeFridge();load();done={};dogX=485;$('menu').style.display='none';updateTask();drawUI();draw()};
 $('levelcount').onclick=()=>{if(taskDone()){if(level<100){level++;day=(level-1)%7+1;done={};room=0;food=Math.max(15,food-3);water=Math.max(15,water-3);happy=Math.max(20,happy-2);updateTask();drawUI();say('Новый день! Уровень '+level);save();}else showPopup('🏆 Победа!','Ты прошёл все 100 уровней!',[]);}else showPopup('⭐ Уровень '+level,'Сначала выполни задание: '+task().text,[]);};
-load();updateTask();drawUI();draw();
+fridgeOpen=false;closeFridge();load();fridgeOpen=false;closeFridge();updateTask();drawUI();draw();
 })();
 </script></body>
 </html>
